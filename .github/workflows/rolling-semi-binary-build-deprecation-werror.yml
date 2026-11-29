@@ -20,6 +20,7 @@ on:
       - 'topic_based_hardware_interfaces-not-released.rolling.repos'
       - 'topic_based_hardware_interfaces-not-released.lyrical.repos'
       - '**.xml'
+      - '**.xacro'
 
 concurrency:
   # PR runs share a group per PR, so a new push cancels the superseded run.

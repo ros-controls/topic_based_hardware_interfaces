@@ -20,6 +20,7 @@ on:
       - 'topic_based_hardware_interfaces.lyrical.repos'
       - 'topic_based_hardware_interfaces.jazzy.repos'
       - '**.xml'
+      - '**.xacro'
   push: *event
   schedule:
     # Run every morning to detect flakiness and broken dependencies

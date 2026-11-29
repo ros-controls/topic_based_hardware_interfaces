@@ -15,6 +15,7 @@ on:
       - '**/CMakeLists.txt'
       - 'topic_based_hardware_interfaces.rolling.repos'
       - '**.xml'
+      - '**.xacro'
   push: *event
 
 concurrency:
