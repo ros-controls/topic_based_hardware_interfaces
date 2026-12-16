@@ -16,6 +16,7 @@
 
 #include "cm_topic_hardware_component/cm_topic_hardware_component.hpp"
 
+#include <stdexcept>
 #include <string>
 
 namespace cm_topic_hardware_component
@@ -64,21 +65,19 @@ hardware_interface::return_type CMTopicSystem::read(const rclcpp::Time& /*time*/
         if (has_state(name))
         {
           const auto handle = get_state_interface_handle(name);
-          // in case of non-double interface datatypes, try to cast from double
-          const auto type = handle->get_data_type();
-          switch (type)
+          if (!handle->is_castable_to_double())
           {
-            case hardware_interface::HandleDataType::DOUBLE:
-              set_state(handle, latest_pal_values_.values.at(i), true);
-              break;
-            case hardware_interface::HandleDataType::BOOL:
-              set_state(handle, static_cast<bool>(latest_pal_values_.values.at(i)), true);
-              break;
-            default:
-              // ignore unsupported datatypes
-              RCLCPP_DEBUG(get_node()->get_logger(), "Ignoring unsupported state interface datatype for interface '%s'",
-                           name.c_str());
-              break;
+            RCLCPP_DEBUG(get_node()->get_logger(), "Ignoring unsupported state interface datatype for interface '%s'",
+                         name.c_str());
+            continue;
+          }
+          try
+          {
+            set_state(handle, handle->get_data_type().cast_from_double(latest_pal_values_.values.at(i)), true);
+          }
+          catch (const std::range_error& e)
+          {
+            RCLCPP_DEBUG(get_node()->get_logger(), "Ignoring value for interface '%s': %s", name.c_str(), e.what());
           }
         }
       }
