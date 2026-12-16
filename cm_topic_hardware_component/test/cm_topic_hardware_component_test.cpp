@@ -237,6 +237,7 @@ TEST_F(TestTopicBasedSystem, topic_based_system_2dof)
       <state_interface name="analog_input1"/>
       <state_interface name="analog_input2"/>
       <state_interface name="digital_input1" data_type="bool"/>
+      <state_interface name="status" data_type="uint8"/>
     </gpio>
     <sensor name="force_sensor">
       <state_interface name="force.x">
@@ -262,7 +263,7 @@ TEST_F(TestTopicBasedSystem, topic_based_system_2dof)
 
   // Check interfaces
   EXPECT_EQ(1u, rm_->system_components_size());
-  ASSERT_EQ(13u, rm_->state_interface_keys().size());
+  ASSERT_EQ(14u, rm_->state_interface_keys().size());
   EXPECT_TRUE(rm_->state_interface_exists("joint1/position"));
   EXPECT_TRUE(rm_->state_interface_exists("joint1/velocity"));
   EXPECT_TRUE(rm_->state_interface_exists("joint2/position"));
@@ -456,4 +457,19 @@ TEST_F(TestTopicBasedSystem, topic_based_system_2dof)
 
   // was it processed and casted to bool correctly?
   EXPECT_EQ(g_di1_s.get_optional<bool>().value(), true);
+
+  // publish integer value as double
+  hardware_interface::LoanedStateInterface g_st_s = rm_->claim_state_interface("flange_analog_IOs/status");
+  publish({ "state_interface.flange_analog_IOs/status" }, { 7.0 }, 5u);
+  wait_for_msg(std::chrono::milliseconds{ 100 });
+  ASSERT_NO_THROW(ret = rm_->read(TIME, PERIOD).result);
+  ASSERT_EQ(ret, hardware_interface::return_type::OK);
+  EXPECT_EQ(g_st_s.get_optional<uint8_t>().value(), 7u);
+
+  // values out of range of the data type are ignored
+  publish({ "state_interface.flange_analog_IOs/status" }, { 300.0 }, 6u);
+  wait_for_msg(std::chrono::milliseconds{ 100 });
+  ASSERT_NO_THROW(ret = rm_->read(TIME, PERIOD).result);
+  ASSERT_EQ(ret, hardware_interface::return_type::OK);
+  EXPECT_EQ(g_st_s.get_optional<uint8_t>().value(), 7u);
 }
