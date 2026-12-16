@@ -16,6 +16,7 @@ cm_topic_hardware_component
 The controller_manager topic System implements a ros2_control ``hardware_interface::SystemInterface`` that subscribes
 to topics of type ``pal_statistics_msgs::msg::StatisticsNames`` and ``pal_statistics_msgs::msg::StatisticsValues``,
 and sets its state interface to the received values (if present).
+State interfaces of any data type castable to double are supported, e.g. ``bool`` or ``uint8``; values that do not fit the data type of the interface, e.g. ``300.0`` for ``uint8``, are ignored.
 
 Per default, the ros2_control controller manager publishes these topics to ``/controller_manager/introspection_data/names``
 and ``/controller_manager/introspection_data/values``.
