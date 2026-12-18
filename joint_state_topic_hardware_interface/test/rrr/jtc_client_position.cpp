@@ -200,6 +200,7 @@ int main(int argc, char* argv[])
   if (desired_goals.size() != ct_goals_reached)
   {
     RCLCPP_ERROR(node->get_logger(), "Not all the goals were reached");
+    node.reset();
     rclcpp::shutdown();
     return -1;
   }
