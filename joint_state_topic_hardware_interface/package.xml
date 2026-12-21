@@ -32,6 +32,8 @@
   <test_depend>ament_cmake_ros</test_depend>
   <test_depend>control_msgs</test_depend>
   <test_depend>controller_manager</test_depend>
+  <!-- controller_manager.test_utils moved to controller_manager_testing with Lyrical -->
+  <test_depend condition="$ROS_DISTRO >= lyrical">controller_manager_testing</test_depend>
   <test_depend>forward_command_controller</test_depend>
   <test_depend>joint_state_broadcaster</test_depend>
   <test_depend>joint_trajectory_controller</test_depend>
