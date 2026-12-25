@@ -395,10 +395,10 @@ TEST_F(TestTopicBasedSystem, topic_based_system_2dof_velocity_only)
 
 TEST_F(TestTopicBasedSystem, topic_based_system_2dof_position_only_publishes_commands)
 {
-  sensor_msgs::msg::JointState::SharedPtr command_msg;
+  sensor_msgs::msg::JointState::ConstSharedPtr command_msg;
   auto command_subscriber = node_->create_subscription<sensor_msgs::msg::JointState>(
       "/topic_based_joint_commands", rclcpp::QoS(1),
-      [&command_msg](const sensor_msgs::msg::JointState::SharedPtr msg) { command_msg = msg; });
+      [&command_msg](const sensor_msgs::msg::JointState::ConstSharedPtr msg) { command_msg = msg; });
   executor_->add_node(node_);
 
   const std::string hardware_system_2dof_topic_based =
@@ -456,10 +456,10 @@ TEST_F(TestTopicBasedSystem, topic_based_system_2dof_position_only_publishes_com
 
 TEST_F(TestTopicBasedSystem, topic_based_system_2dof_velocity_only_publishes_commands)
 {
-  sensor_msgs::msg::JointState::SharedPtr command_msg;
+  sensor_msgs::msg::JointState::ConstSharedPtr command_msg;
   auto command_subscriber = node_->create_subscription<sensor_msgs::msg::JointState>(
       "/topic_based_joint_commands", rclcpp::QoS(1),
-      [&command_msg](const sensor_msgs::msg::JointState::SharedPtr msg) { command_msg = msg; });
+      [&command_msg](const sensor_msgs::msg::JointState::ConstSharedPtr msg) { command_msg = msg; });
   executor_->add_node(node_);
 
   const std::string hardware_system_2dof_topic_based =
@@ -517,10 +517,10 @@ TEST_F(TestTopicBasedSystem, topic_based_system_2dof_velocity_only_publishes_com
 
 TEST_F(TestTopicBasedSystem, topic_based_system_2dof_effort_only_publishes_commands)
 {
-  sensor_msgs::msg::JointState::SharedPtr command_msg;
+  sensor_msgs::msg::JointState::ConstSharedPtr command_msg;
   auto command_subscriber = node_->create_subscription<sensor_msgs::msg::JointState>(
       "/topic_based_joint_commands", rclcpp::QoS(1),
-      [&command_msg](const sensor_msgs::msg::JointState::SharedPtr msg) { command_msg = msg; });
+      [&command_msg](const sensor_msgs::msg::JointState::ConstSharedPtr msg) { command_msg = msg; });
   executor_->add_node(node_);
 
   const std::string hardware_system_2dof_topic_based =
