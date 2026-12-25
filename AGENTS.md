@@ -73,7 +73,8 @@ it allocation-free. Unsure if code is RT? Say so.
 ## Build and test
 
 Distro follows the target branch, never assume: `main` → `jazzy`,
-`lyrical` and `rolling`, so changes must build on all three.
+`lyrical` and `rolling`, so changes must build on all three. `humble` is supported only with
+the development version of ros2_control: import `topic_based_hardware_interfaces.rolling.repos`.
 
 Pick the environment in this order, and tell the user which one you used:
 
@@ -103,6 +104,7 @@ unreleased change in a dependency, import those from source and rebuild:
 
 ```bash
 vcs import src < src/topic_based_hardware_interfaces/topic_based_hardware_interfaces.${ROS_DISTRO}.repos
+rosdep install --from-paths src -y -i
 ```
 
 Not done until affected packages build and tests pass. Concurrency fixes need a test
@@ -111,10 +113,13 @@ or looser tolerances.
 
 ## Pre-commit
 
-From the repo root; fix everything:
+From the repo root, on the host (`hadolint-docker` needs Docker); fix everything:
 
 ```bash
-pre-commit run -a
+# Once:
+python3 -m venv ~/pre-commit-venv && ~/pre-commit-venv/bin/pip install pre-commit
+
+~/pre-commit-venv/bin/pre-commit run -a
 ```
 
 ## Documentation
