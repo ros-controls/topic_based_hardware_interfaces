@@ -23,11 +23,19 @@ import numpy as np
 import pytest
 import rclpy
 from ament_index_python.packages import get_package_prefix
-from controller_manager.test_utils import (
-    check_controllers_running,
-    check_if_js_published,
-    check_node_running,
-)
+
+try:
+    from controller_manager_testing.test_utils import (
+        check_controllers_running,
+        check_if_js_published,
+        check_node_running,
+    )
+except ModuleNotFoundError:  # up to Kilted the helpers are in controller_manager
+    from controller_manager.test_utils import (
+        check_controllers_running,
+        check_if_js_published,
+        check_node_running,
+    )
 from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
