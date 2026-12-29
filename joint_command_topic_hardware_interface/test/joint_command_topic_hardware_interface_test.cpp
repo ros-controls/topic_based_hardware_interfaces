@@ -195,10 +195,10 @@ void activate_components(TestableResourceManager& rm,
 
 TEST_F(TestTopicBasedSystem, topic_based_system_2dof_joint_command_position_only)
 {
-  control_msgs::msg::JointCommand::SharedPtr command_msg;
+  control_msgs::msg::JointCommand::ConstSharedPtr command_msg;
   auto command_subscriber = node_->create_subscription<control_msgs::msg::JointCommand>(
       "/topic_based_joint_commands/position", rclcpp::QoS(50),
-      [&command_msg](const control_msgs::msg::JointCommand::SharedPtr msg) { command_msg = msg; });
+      [&command_msg](const control_msgs::msg::JointCommand::ConstSharedPtr msg) { command_msg = msg; });
   executor_->add_node(node_);
 
   const std::string hardware_system_2dof_topic_based =
@@ -248,10 +248,10 @@ TEST_F(TestTopicBasedSystem, topic_based_system_2dof_joint_command_position_only
 
 TEST_F(TestTopicBasedSystem, topic_based_system_2dof_joint_command_velocity_only)
 {
-  control_msgs::msg::JointCommand::SharedPtr command_msg;
+  control_msgs::msg::JointCommand::ConstSharedPtr command_msg;
   auto command_subscriber = node_->create_subscription<control_msgs::msg::JointCommand>(
       "/topic_based_joint_commands/velocity", rclcpp::QoS(50),
-      [&command_msg](const control_msgs::msg::JointCommand::SharedPtr msg) { command_msg = msg; });
+      [&command_msg](const control_msgs::msg::JointCommand::ConstSharedPtr msg) { command_msg = msg; });
   executor_->add_node(node_);
 
   const std::string hardware_system_2dof_topic_based =
@@ -301,10 +301,10 @@ TEST_F(TestTopicBasedSystem, topic_based_system_2dof_joint_command_velocity_only
 
 TEST_F(TestTopicBasedSystem, topic_based_system_2dof_joint_command_effort_only)
 {
-  control_msgs::msg::JointCommand::SharedPtr command_msg;
+  control_msgs::msg::JointCommand::ConstSharedPtr command_msg;
   auto command_subscriber = node_->create_subscription<control_msgs::msg::JointCommand>(
       "/topic_based_joint_commands/effort", rclcpp::QoS(50),
-      [&command_msg](const control_msgs::msg::JointCommand::SharedPtr msg) { command_msg = msg; });
+      [&command_msg](const control_msgs::msg::JointCommand::ConstSharedPtr msg) { command_msg = msg; });
   executor_->add_node(node_);
 
   const std::string hardware_system_2dof_topic_based =
@@ -354,14 +354,14 @@ TEST_F(TestTopicBasedSystem, topic_based_system_2dof_joint_command_effort_only)
 
 TEST_F(TestTopicBasedSystem, topic_based_system_2dof_joint_command_mixed_interfaces)
 {
-  std::vector<control_msgs::msg::JointCommand::SharedPtr> position_msgs;
-  std::vector<control_msgs::msg::JointCommand::SharedPtr> velocity_msgs;
+  std::vector<control_msgs::msg::JointCommand::ConstSharedPtr> position_msgs;
+  std::vector<control_msgs::msg::JointCommand::ConstSharedPtr> velocity_msgs;
   auto position_subscriber = node_->create_subscription<control_msgs::msg::JointCommand>(
       "/topic_based_joint_commands/position", rclcpp::QoS(50),
-      [&position_msgs](const control_msgs::msg::JointCommand::SharedPtr msg) { position_msgs.push_back(msg); });
+      [&position_msgs](const control_msgs::msg::JointCommand::ConstSharedPtr msg) { position_msgs.push_back(msg); });
   auto velocity_subscriber = node_->create_subscription<control_msgs::msg::JointCommand>(
       "/topic_based_joint_commands/velocity", rclcpp::QoS(50),
-      [&velocity_msgs](const control_msgs::msg::JointCommand::SharedPtr msg) { velocity_msgs.push_back(msg); });
+      [&velocity_msgs](const control_msgs::msg::JointCommand::ConstSharedPtr msg) { velocity_msgs.push_back(msg); });
   executor_->add_node(node_);
 
   const std::string hardware_system_2dof_topic_based =
@@ -419,14 +419,14 @@ TEST_F(TestTopicBasedSystem, topic_based_system_2dof_joint_command_mixed_interfa
 
 TEST_F(TestTopicBasedSystem, topic_based_system_2dof_joint_command_full_workflow)
 {
-  control_msgs::msg::JointCommand::SharedPtr position_msg;
-  control_msgs::msg::JointCommand::SharedPtr velocity_msg;
+  control_msgs::msg::JointCommand::ConstSharedPtr position_msg;
+  control_msgs::msg::JointCommand::ConstSharedPtr velocity_msg;
   auto position_subscriber = node_->create_subscription<control_msgs::msg::JointCommand>(
       "/topic_based_joint_commands/position", rclcpp::QoS(50),
-      [&position_msg](const control_msgs::msg::JointCommand::SharedPtr msg) { position_msg = msg; });
+      [&position_msg](const control_msgs::msg::JointCommand::ConstSharedPtr msg) { position_msg = msg; });
   auto velocity_subscriber = node_->create_subscription<control_msgs::msg::JointCommand>(
       "/topic_based_joint_commands/velocity", rclcpp::QoS(50),
-      [&velocity_msg](const control_msgs::msg::JointCommand::SharedPtr msg) { velocity_msg = msg; });
+      [&velocity_msg](const control_msgs::msg::JointCommand::ConstSharedPtr msg) { velocity_msg = msg; });
   executor_->add_node(node_);
 
   const std::string hardware_system_2dof_topic_based =
@@ -662,10 +662,10 @@ TEST_F(TestTopicBasedSystem, topic_based_system_2dof_joint_command_sum_wrapped_j
 
 TEST_F(TestTopicBasedSystem, topic_based_system_2dof_joint_command_trigger_threshold)
 {
-  control_msgs::msg::JointCommand::SharedPtr command_msg;
+  control_msgs::msg::JointCommand::ConstSharedPtr command_msg;
   auto command_subscriber = node_->create_subscription<control_msgs::msg::JointCommand>(
       "/topic_based_joint_commands/position", rclcpp::QoS(50),
-      [&command_msg](const control_msgs::msg::JointCommand::SharedPtr msg) { command_msg = msg; });
+      [&command_msg](const control_msgs::msg::JointCommand::ConstSharedPtr msg) { command_msg = msg; });
   executor_->add_node(node_);
 
   const std::string hardware_system_2dof_topic_based =
@@ -719,10 +719,10 @@ TEST_F(TestTopicBasedSystem, topic_based_system_2dof_joint_command_trigger_thres
 
 TEST_F(TestTopicBasedSystem, topic_based_system_joint_command_without_matching_state_interface)
 {
-  control_msgs::msg::JointCommand::SharedPtr effort_msg;
+  control_msgs::msg::JointCommand::ConstSharedPtr effort_msg;
   auto effort_subscriber = node_->create_subscription<control_msgs::msg::JointCommand>(
       "/topic_based_joint_commands/effort", rclcpp::QoS(50),
-      [&effort_msg](const control_msgs::msg::JointCommand::SharedPtr msg) { effort_msg = msg; });
+      [&effort_msg](const control_msgs::msg::JointCommand::ConstSharedPtr msg) { effort_msg = msg; });
   executor_->add_node(node_);
 
   // joint1 has an effort command but no effort state, joint2 is there to push the
@@ -827,14 +827,14 @@ TEST_F(TestTopicBasedSystem, topic_based_system_partially_populated_joint_state)
 
 TEST_F(TestTopicBasedSystem, topic_based_system_undriven_interface_is_not_published)
 {
-  control_msgs::msg::JointCommand::SharedPtr position_msg;
-  control_msgs::msg::JointCommand::SharedPtr velocity_msg;
+  control_msgs::msg::JointCommand::ConstSharedPtr position_msg;
+  control_msgs::msg::JointCommand::ConstSharedPtr velocity_msg;
   auto position_subscriber = node_->create_subscription<control_msgs::msg::JointCommand>(
       "/topic_based_joint_commands/position", rclcpp::QoS(50),
-      [&position_msg](const control_msgs::msg::JointCommand::SharedPtr msg) { position_msg = msg; });
+      [&position_msg](const control_msgs::msg::JointCommand::ConstSharedPtr msg) { position_msg = msg; });
   auto velocity_subscriber = node_->create_subscription<control_msgs::msg::JointCommand>(
       "/topic_based_joint_commands/velocity", rclcpp::QoS(50),
-      [&velocity_msg](const control_msgs::msg::JointCommand::SharedPtr msg) { velocity_msg = msg; });
+      [&velocity_msg](const control_msgs::msg::JointCommand::ConstSharedPtr msg) { velocity_msg = msg; });
   executor_->add_node(node_);
 
   // nothing claims joint1/velocity, so it stays NaN

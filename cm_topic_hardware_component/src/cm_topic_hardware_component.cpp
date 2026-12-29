@@ -29,12 +29,12 @@ CallbackReturn CMTopicSystem::on_init(const hardware_interface::HardwareComponen
   }
 
   pal_names_subscriber_ = get_node()->create_subscription<pal_statistics_msgs::msg::StatisticsNames>(
-      "~/names", rclcpp::SensorDataQoS(), [this](const pal_statistics_msgs::msg::StatisticsNames::SharedPtr pal_names) {
+      "~/names", rclcpp::SensorDataQoS(), [this](pal_statistics_msgs::msg::StatisticsNames::UniquePtr pal_names) {
         pal_statistics_names_per_topic_[pal_names->names_version] = std::move(pal_names->names);
       });
   pal_values_subscriber_ = get_node()->create_subscription<pal_statistics_msgs::msg::StatisticsValues>(
       "~/values", rclcpp::SensorDataQoS(),
-      [this](const pal_statistics_msgs::msg::StatisticsValues::SharedPtr pal_values) {
+      [this](const pal_statistics_msgs::msg::StatisticsValues::ConstSharedPtr pal_values) {
         latest_pal_values_ = *pal_values;
       });
 
